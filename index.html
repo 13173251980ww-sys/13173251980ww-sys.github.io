@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amadeus Lab · 游戏与人工智能</title>
+<meta name="description" content="Amadeus 的开发手记。帧同步格斗、数字面试官、长记忆养成和 3D 交互实验。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://13173251980ww-sys.github.io/">
+<meta name="theme-color" content="#f8f5ef">
+<meta property="og:title" content="Amadeus Lab · 游戏开发与 AI 交互作品集">
+<meta property="og:description" content="从联机格斗到数字面试官，看看 Amadeus 的四个项目，动手拆解一台 3D 辉光钟。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://13173251980ww-sys.github.io/">
+<link rel="preload" as="image" href="Kurisu/atlas.png" fetchpriority="high">
+<link rel="preload" as="font" href="song.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="gar.woff2" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="live.js">
+<link rel="modulepreload" href="plans.js"><link rel="stylesheet" href="main.css">
+</head>
+<body>
+<noscript>请启用 JavaScript 体验交互内容，或<a href="https://github.com/13173251980ww-sys">在 GitHub 查看我的项目</a>。</noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 32 24"><path d="M1 12H30M21 3L30 12 21 21" stroke="currentColor" stroke-width="1.45" fill="none"/></symbol>
+<symbol id="ext" viewBox="0 0 20 20"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.55" fill="none"/></symbol>
+<symbol id="star" viewBox="0 0 34 34"><path d="M17 0Q18 16 34 17Q18 18 17 34Q16 18 0 17Q16 16 17 0" fill="currentColor"/></symbol>
+<symbol id="cube" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M16 2L29 9.3V23L16 30L3 23V9.3Z M3 9L16 16L29 9M16 16V30"/><path d="M16 2V16L29 23M16 16L3 23" stroke-dasharray="2 3"/></g></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.6.5.4 5.7.4 12.2c0 5.1 3.3 9.5 7.9 11.1.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 .9-.4 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4C17.1 5 18.1 5.3 18.1 5.3c.6 1.6.2 2.8.1 3.1.8.9 1.3 1.9 1.3 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6 4.6-1.6 7.9-6 7.9-11.1C23.7 5.7 18.5.5 12 .5Z"/></symbol>
+</defs></svg>
+<main id="stage">
+<div id="paperTone"></div>
+<svg id="plans" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
+<canvas id="dust"></canvas>
+<div id="character">
+ <canvas id="paper"></canvas><canvas id="live" role="img" aria-label="牧濑红莉栖，原画 Live2D"></canvas>
+ <button id="touch" aria-label="和红莉栖打招呼"></button>
+</div>
+<div class="sheet" id="home">
+ <div class="homeCopy">
+  <div class="kicker"><span></span>INDEPENDENT DEVELOPER</div>
+  <h1>Amadeus<em>.</em></h1>
+  <h2>游戏开发者 <i>×</i> AI 探索者</h2>
+  <p>我用 Unity 做游戏，也在探索怎样让虚拟角色<br class="desktop">记住与你的每一次相遇。</p>
+  <div class="actions"><button class="primary" data-go="1">查看作品 <svg><use href="#arr"/></svg></button>
+  <button class="secondary" data-go="2"><svg><use href="#cube"/></svg>进入实验室</button></div>
+ </div>
+ <div class="tag"><span>Kurisu Makise</span><small>牧濑红莉栖</small>
+ <svg viewBox="0 0 234 110"><path d="M232 4H78L14 80" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="14" cy="80" r="4" fill="currentColor"/><circle cx="14" cy="80" r="10" stroke="currentColor" fill="none"/></svg></div>
+ <div id="hello" role="status"><b>红莉栖</b><span></span></div>
+</div>
+<div class="sheet" id="works" hidden>
+ <div class="workCopy">
+  <div class="kicker"><span></span>SELECTED WORKS</div>
+  <h2>作品档案<em>.</em></h2>
+  <div class="workList"></div>
+ </div>
+ <div class="drawing">
+  <div id="sketch"></div><div class="folio"><span id="fig"></span><span id="workTitle"></span></div>
+ </div>
+ <div id="description"><div id="tech"></div><p></p><div id="repos"></div></div>
+</div>
+<div class="sheet" id="lab" hidden>
+ <div id="machine"><canvas id="three"></canvas></div>
+ <div class="labCopy">
+  <div class="kicker"><span></span>INTERACTIVE LAB</div>
+  <h2>辉光钟<em>.</em></h2>
+  <div class="latin">Nixie Clock</div>
+  <p>拖动钟身，换个角度看时间。<br>拆开外壳，看看发光的数字藏在哪里。</p>
+  <div class="actions"><button class="primary" id="explode"><svg><use href="#cube"/></svg><span>拆解模型</span></button><button id="turn" class="secondary">自动旋转</button></div>
+ </div>
+ <div class="clockCaption"><svg viewBox="0 0 48 28"><path d="M9 14L2 7L9 0M39 14L46 7L39 0M2 7H46M14 18Q24 27 34 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>拖动旋转</div>
+</div>
+<div class="sheet" id="about" hidden>
+ <div class="aboutCopy">
+  <div class="kicker"><span></span>ABOUT ME</div>
+  <h2>你好，我是 <i>Amadeus</i><em>.</em></h2>
+  <p>我喜欢琢磨游戏里的时间。格斗中，差一帧就可能错过闪避。养成游戏里，我希望角色时隔多年还记得玩家说过的话。</p>
+  <p>我用 Unity 开发联机游戏，也参与了 Live2D 数字面试官的制作。这里收录了这些作品和代码。</p>
+  <a class="primary" href="https://github.com/13173251980ww-sys" target="_blank" rel="noopener"><svg><use href="#github"/></svg>我的 GitHub<svg><use href="#ext"/></svg></a>
+ </div>
+</div>
+<header>
+<button class="logo" data-go="0" aria-label="Amadeus Lab 首页"><svg viewBox="0 0 70 70" fill="none" stroke="currentColor"><ellipse cx="35" cy="35" rx="18" ry="33" transform="rotate(48 35 35)"/><circle cx="35" cy="35" r="28" opacity=".52"/><path d="M10 55H22M43 55H60M15 55L35 10L54 55H49L33 16M23 38H45" stroke-width="1.5"/><path d="M33 16L35 10L54 55H49Z" fill="currentColor"/><circle cx="61" cy="22" r="2.6" fill="currentColor"/></svg><strong>Amadeus <span>Lab</span></strong></button>
+<nav><button data-go="0">首页</button><button data-go="1">作品档案</button><button data-go="2">实验室</button><button data-go="3">关于我</button><div id="navmark"></div></nav>
+<div class="social"><button id="sound" aria-label="开启声音" title="开启声音" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><span></span><a href="https://github.com/13173251980ww-sys" rel="noopener" target="_blank"><svg><use href="#github"/></svg>GitHub<svg><use href="#ext"/></svg></a></div>
+</header>
+<aside id="rail"></aside>
+<footer><button id="next" aria-label="下一页"><b id="no">01</b><div><i></i></div>04</button>
+<button id="scroll"><svg viewBox="0 0 20 29"><rect x="1" y="1" width="18" height="27" rx="9" stroke="currentColor" stroke-width="1.3" fill="none"/><rect x="9" y="6" width="2" height="6" rx="1" fill="currentColor"/></svg><span>向下滚动</span></button>
+<div id="signature"><svg><use href="#star"/></svg>AMADEUS LAB <span>/</span> <span id="chapter">INTRODUCTION</span></div></footer>
+<canvas id="grain"></canvas>
+<div id="pen"></div>
+</main>
+<script defer src="core.js"></script><script type="module" src="main.js"></script>
+</body>
+</html>
+

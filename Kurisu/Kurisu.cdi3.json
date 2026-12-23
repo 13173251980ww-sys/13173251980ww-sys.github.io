@@ -1,0 +1,107 @@
+{
+  "Version": 3,
+  "Parameters": [
+    {
+      "Id": "ParamAngleX",
+      "GroupId": "",
+      "Name": "转头"
+    },
+    {
+      "Id": "ParamAngleY",
+      "GroupId": "",
+      "Name": "点头"
+    },
+    {
+      "Id": "ParamBodyAngleX",
+      "GroupId": "",
+      "Name": "重心"
+    },
+    {
+      "Id": "ParamBreath",
+      "GroupId": "",
+      "Name": "呼吸"
+    },
+    {
+      "Id": "ParamHairBack",
+      "GroupId": "",
+      "Name": "发尾"
+    },
+    {
+      "Id": "ParamHairFront",
+      "GroupId": "",
+      "Name": "刘海"
+    },
+    {
+      "Id": "ParamEyeBallX",
+      "GroupId": "",
+      "Name": "视线 X"
+    },
+    {
+      "Id": "ParamEyeBallY",
+      "GroupId": "",
+      "Name": "视线 Y"
+    },
+    {
+      "Id": "ParamEyeLOpen",
+      "GroupId": "",
+      "Name": "左眼"
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "GroupId": "",
+      "Name": "右眼"
+    },
+    {
+      "Id": "ParamCoat",
+      "GroupId": "",
+      "Name": "衣摆"
+    }
+  ],
+  "ParameterGroups": [],
+  "Parts": [
+    {
+      "Id": "PartRearLock",
+      "Name": "RearLock"
+    },
+    {
+      "Id": "PartFlyaway",
+      "Name": "Flyaway"
+    },
+    {
+      "Id": "PartLongHair",
+      "Name": "LongHair"
+    },
+    {
+      "Id": "PartCoatAndTie",
+      "Name": "CoatAndTie"
+    },
+    {
+      "Id": "PartHead",
+      "Name": "Head"
+    },
+    {
+      "Id": "PartIrisLeft",
+      "Name": "IrisLeft"
+    },
+    {
+      "Id": "PartEyelidLeft",
+      "Name": "EyelidLeft"
+    },
+    {
+      "Id": "PartLashesLeft",
+      "Name": "LashesLeft"
+    },
+    {
+      "Id": "PartIrisRight",
+      "Name": "IrisRight"
+    },
+    {
+      "Id": "PartEyelidRight",
+      "Name": "EyelidRight"
+    },
+    {
+      "Id": "PartLashesRight",
+      "Name": "LashesRight"
+    }
+  ]
+}

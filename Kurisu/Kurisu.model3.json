@@ -1,0 +1,46 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "Kurisu.moc3",
+    "Textures": [
+      "atlas.png"
+    ],
+    "DisplayInfo": "Kurisu.cdi3.json",
+    "Motions": {
+      "Idle": [
+        {
+          "File": "Idle.motion3.json",
+          "FadeInTime": 0.3,
+          "FadeOutTime": 0.3
+        }
+      ],
+      "TapBody": [
+        {
+          "File": "Nod.motion3.json",
+          "FadeInTime": 0.3,
+          "FadeOutTime": 0.3
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    }
+  ],
+  "HitAreas": [
+    {
+      "Id": "ArtMeshHead",
+      "Name": "Head"
+    },
+    {
+      "Id": "ArtMeshCoatAndTie",
+      "Name": "Body"
+    }
+  ]
+}
